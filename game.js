@@ -11,8 +11,18 @@
   const startButton = document.querySelector("#start-button");
   const buttonLabel = startButton.querySelector(".button-label");
   const pauseButton = document.querySelector("#pause-button");
+  const menuButton = document.querySelector("#menu-button");
   const levelName = document.querySelector("#level-name");
   const starCount = document.querySelector("#star-count");
+  const homeScreen = document.querySelector("#home-screen");
+  const gameScreen = document.querySelector("#game-screen");
+  const mainMenu = document.querySelector("#main-menu");
+  const levelSelection = document.querySelector("#level-selection");
+  const instructionsPage = document.querySelector("#instructions-page");
+  const levelGrid = document.querySelector("#level-grid");
+  const soundButton = document.querySelector("#sound-button");
+  const soundIcon = document.querySelector("#sound-icon");
+  const soundLabel = document.querySelector("#sound-label");
 
   const levels = [
     { name: "The First Meridian", stars: 5, color: "#e7bd72" },
@@ -27,9 +37,15 @@
     { name: "The Celestial Galleon", stars: 15, color: "#f0d48e" }
   ];
 
+  function readUnlockedLevel() {
+    const savedLevel = Number.parseInt(window.localStorage.getItem("galleon-planisphere-level"), 10);
+    return Number.isInteger(savedLevel) ? Math.max(0, Math.min(levels.length - 1, savedLevel)) : 0;
+  }
+
   const state = {
-    phase: "title",
+    phase: "menu",
     levelIndex: 0,
+    unlockedLevel: readUnlockedLevel(),
     collected: 0,
     ship: { x: WIDTH / 2, y: HEIGHT / 2, speed: 210, heading: 0 },
     stars: [],
@@ -37,7 +53,9 @@
     lastFrame: 0,
     elapsed: 0,
     randomSeed: 1,
-    overlayAction: null
+    overlayAction: null,
+    soundEnabled: true,
+    audioContext: null
   };
 
   const random = () => {
@@ -50,8 +68,84 @@
   }
 
   function updateHud() {
-    levelName.textContent = `Level ${state.levelIndex + 1} · ${currentLevel().name}`;
+    levelName.textContent = `${currentLevel().name} · ${state.levelIndex + 1} / ${levels.length}`;
     starCount.textContent = `${state.collected} / ${currentLevel().stars}`;
+  }
+
+  function setMenuPage(page) {
+    homeScreen.hidden = false;
+    gameScreen.hidden = true;
+    mainMenu.hidden = page !== "main";
+    levelSelection.hidden = page !== "levels";
+    instructionsPage.hidden = page !== "instructions";
+    state.phase = page === "levels" ? "level-selection" : page === "instructions" ? "instructions" : "menu";
+    state.keys.clear();
+  }
+
+  function saveUnlockedLevel() {
+    try {
+      window.localStorage.setItem("galleon-planisphere-level", String(state.unlockedLevel));
+    } catch (error) {
+      if (!(error instanceof DOMException) || !["SecurityError", "QuotaExceededError"].includes(error.name)) {
+        throw error;
+      }
+      console.warn("Could not save level progress in this browser.", error);
+    }
+  }
+
+  function renderLevelSelection() {
+    levelGrid.replaceChildren();
+    levels.forEach((level, index) => {
+      const unlocked = index <= state.unlockedLevel;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "level-card";
+      button.disabled = !unlocked;
+      button.setAttribute("aria-label", `Level ${index + 1}: ${level.name}${unlocked ? ", unlocked" : ", locked"}`);
+
+      const number = document.createElement("span");
+      number.className = "level-card-number";
+      number.textContent = String(index + 1).padStart(2, "0");
+
+      const name = document.createElement("span");
+      name.className = "level-card-name";
+      name.textContent = level.name;
+
+      const status = document.createElement("span");
+      status.className = "level-card-lock";
+      status.textContent = unlocked ? "OPEN" : "LOCKED";
+      button.append(number, name, status);
+      if (unlocked) button.addEventListener("click", () => launchLevel(index));
+      levelGrid.append(button);
+    });
+  }
+
+  function updateSoundButton() {
+    soundButton.setAttribute("aria-pressed", String(state.soundEnabled));
+    soundButton.setAttribute("aria-label", `Sound ${state.soundEnabled ? "on" : "off"}`);
+    soundLabel.textContent = `Sound ${state.soundEnabled ? "On" : "Off"}`;
+    soundIcon.textContent = state.soundEnabled ? "♫" : "♪";
+  }
+
+  function playSound(frequency, duration) {
+    if (!state.soundEnabled) return;
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContext) return;
+    if (!state.audioContext) state.audioContext = new AudioContext();
+    if (state.audioContext.state === "suspended") state.audioContext.resume();
+
+    const oscillator = state.audioContext.createOscillator();
+    const gain = state.audioContext.createGain();
+    const now = state.audioContext.currentTime;
+    oscillator.type = "sine";
+    oscillator.frequency.setValueAtTime(frequency, now);
+    gain.gain.setValueAtTime(.0001, now);
+    gain.gain.exponentialRampToValueAtTime(.12, now + .025);
+    gain.gain.exponentialRampToValueAtTime(.0001, now + duration);
+    oscillator.connect(gain);
+    gain.connect(state.audioContext.destination);
+    oscillator.start(now);
+    oscillator.stop(now + duration);
   }
 
   function resetLevel() {
@@ -81,23 +175,37 @@
     resetLevel();
     state.phase = "playing";
     overlay.classList.add("is-hidden");
+    homeScreen.hidden = true;
+    gameScreen.hidden = false;
     pauseButton.setAttribute("aria-label", "Pause game");
   }
 
+  function launchLevel(index) {
+    if (index > state.unlockedLevel || index < 0 || index >= levels.length) return;
+    state.levelIndex = index;
+    beginLevel();
+  }
+
+  function returnToMenu(page) {
+    state.keys.clear();
+    setMenuPage(page || "main");
+  }
+
   function finishLevel() {
+    state.unlockedLevel = Math.max(state.unlockedLevel, Math.min(state.levelIndex + 1, levels.length - 1));
+    saveUnlockedLevel();
+    playSound(880, .28);
     if (state.levelIndex === levels.length - 1) {
       state.phase = "victory";
       showOverlay("The stars are yours.", "You have charted all ten celestial seas. The horizon is only the beginning.", "Sail again", () => {
-        state.levelIndex = 0;
-        beginLevel();
+        returnToMenu("main");
       });
       return;
     }
 
     state.phase = "level-complete";
     showOverlay("A new sea calls.", `${currentLevel().name} is charted. Set sail for the next horizon.`, "Continue voyage", () => {
-      state.levelIndex += 1;
-      beginLevel();
+      launchLevel(state.levelIndex + 1);
     });
   }
 
@@ -134,6 +242,7 @@
       if (Math.hypot(star.x - state.ship.x, star.y - state.ship.y) < 27) {
         star.collected = true;
         state.collected += 1;
+        playSound(560 + state.collected * 50, .12);
         updateHud();
         if (state.collected === currentLevel().stars) finishLevel();
       }
@@ -252,14 +361,32 @@
     window.requestAnimationFrame(frame);
   }
 
-  showOverlay("Find your north.", "Gather the five wayfinder stars to chart a path through each of ten celestial seas.", "Begin the voyage", beginLevel);
   startButton.addEventListener("click", () => state.overlayAction?.());
   pauseButton.addEventListener("click", togglePause);
+  menuButton.addEventListener("click", () => returnToMenu("main"));
+  document.querySelector("#play-button").addEventListener("click", () => launchLevel(state.unlockedLevel));
+  document.querySelector("#levels-button").addEventListener("click", () => {
+    renderLevelSelection();
+    setMenuPage("levels");
+  });
+  document.querySelector("#instructions-button").addEventListener("click", () => setMenuPage("instructions"));
+  document.querySelectorAll("[data-menu-back]").forEach((button) => {
+    button.addEventListener("click", () => setMenuPage("main"));
+  });
+  soundButton.addEventListener("click", () => {
+    state.soundEnabled = !state.soundEnabled;
+    updateSoundButton();
+    if (state.soundEnabled) playSound(660, .1);
+  });
 
   window.addEventListener("keydown", (event) => {
     const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
     if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].includes(key)) event.preventDefault();
-    if (key === "p" || key === "Escape") togglePause();
+    if (key === "p") togglePause();
+    if (key === "Escape") {
+      if (state.phase === "playing" || state.phase === "paused") togglePause();
+      else if (state.phase === "level-selection" || state.phase === "instructions") setMenuPage("main");
+    }
     state.keys.add(key);
   });
   window.addEventListener("keyup", (event) => {
@@ -269,6 +396,8 @@
   window.addEventListener("blur", () => state.keys.clear());
   window.addEventListener("resize", resizeCanvas);
 
+  updateSoundButton();
+  setMenuPage("main");
   updateHud();
   resizeCanvas();
   window.requestAnimationFrame(frame);

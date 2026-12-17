@@ -12,13 +12,107 @@
     <main class="game-shell">
       <header class="masthead">
         <a class="wordmark" href="#" aria-label="Galleon Planisphere home">
-          <span class="wordmark-mark" aria-hidden="true">✦</span>
+          <span class="wordmark-mark" aria-hidden="true">✧</span>
           <span>Galleon <em>Planisphere</em></span>
         </a>
-        <p class="masthead-note">A voyage by starlight</p>
+        <p class="masthead-note">AN OCEAN WITHOUT SHORES</p>
       </header>
 
-      <section class="game-panel" aria-label="Game">
+      <section id="home-screen" class="menu-screen" aria-labelledby="menu-title">
+        <div class="underwater-scene" aria-hidden="true">
+          <div class="light-rays"></div>
+          <div class="sunken-ruin"></div>
+          <div class="kelp kelp-left"></div>
+          <div class="kelp kelp-right"></div>
+          <span class="bubble bubble-one"></span>
+          <span class="bubble bubble-two"></span>
+          <span class="bubble bubble-three"></span>
+          <span class="bubble bubble-four"></span>
+          <svg class="menu-galleon" viewBox="0 0 360 260" role="presentation">
+            <path d="M66 180h230l-23 42H111z" fill="#071c27" stroke="#44d5c2" stroke-opacity=".72" stroke-width="2"/>
+            <path d="M95 177 115 207h157l15-30" fill="#0b2934" stroke="#44d5c2" stroke-opacity=".32" stroke-width="2"/>
+            <path d="M173 54v122m4-120v122m-68-92 67-30 2 89-69 1zm74-4 78 39-2 49-76-1z" fill="#a5f2e3" fill-opacity=".12" stroke="#76e7d6" stroke-opacity=".78" stroke-width="2"/>
+            <path d="m177 64-1 75 55-1zm5 13 61 31-59-5z" fill="#52cbbb" fill-opacity=".15"/>
+            <path d="M161 175h38v-30h-38zm9-30v-15m18 15v-15" fill="#0b2934" stroke="#80ebdc" stroke-opacity=".65" stroke-width="2"/>
+            <path d="m279 175 32-13-17 23m-202-10-24-14 14 21" fill="none" stroke="#55cfc1" stroke-opacity=".7" stroke-width="2"/>
+            <circle cx="185" cy="111" r="4" fill="#e5c27c"/>
+            <path d="M37 225c56-18 105 13 164-1s96 10 126-3" fill="none" stroke="#53cabd" stroke-opacity=".28" stroke-width="2"/>
+          </svg>
+        </div>
+
+        <div class="menu-content">
+          <section id="main-menu" class="menu-page" aria-labelledby="menu-title">
+            <div class="menu-copy">
+              <p class="eyebrow"><span class="eyebrow-line"></span> A CELESTIAL VOYAGE</p>
+              <h1 id="menu-title">Galleon<br><em>Planisphere</em></h1>
+              <p class="menu-description">Sail the luminous deep. Follow the stars. Find your way through ten uncharted seas.</p>
+              <nav class="menu-actions" aria-label="Main menu">
+                <button id="play-button" class="menu-button menu-button-primary" type="button">
+                  <span class="menu-button-icon" aria-hidden="true">▶</span>
+                  <span>Play</span>
+                  <span class="menu-button-arrow" aria-hidden="true">↗</span>
+                </button>
+                <button id="levels-button" class="menu-button" type="button">
+                  <span class="menu-button-icon" aria-hidden="true">✧</span>
+                  <span>Level Selection</span>
+                  <span class="menu-button-arrow" aria-hidden="true">↗</span>
+                </button>
+                <button id="instructions-button" class="menu-button" type="button">
+                  <span class="menu-button-icon" aria-hidden="true">◎</span>
+                  <span>Instructions</span>
+                  <span class="menu-button-arrow" aria-hidden="true">↗</span>
+                </button>
+                <button id="sound-button" class="menu-button sound-button" type="button" aria-pressed="true">
+                  <span id="sound-icon" class="menu-button-icon" aria-hidden="true">♫</span>
+                  <span id="sound-label">Sound On</span>
+                  <span class="sound-indicator" aria-hidden="true"></span>
+                </button>
+              </nav>
+              <p class="menu-footnote"><span class="footnote-star">✦</span> Ten seas · One boundless horizon</p>
+            </div>
+            <div class="scene-caption" aria-hidden="true">
+              <span class="caption-coordinate">N 34° 12′ · E 18° 06′</span>
+              <span class="caption-rule"></span>
+              <span>THE ABYSSAL REACH</span>
+            </div>
+          </section>
+
+          <section id="level-selection" class="menu-page secondary-page" aria-labelledby="levels-title" hidden>
+            <button class="back-button" type="button" data-menu-back><span aria-hidden="true">←</span> Main menu</button>
+            <p class="eyebrow"><span class="eyebrow-line"></span> CHART YOUR COURSE</p>
+            <h2 id="levels-title">Choose a <em>sea</em></h2>
+            <p class="secondary-copy">Each new horizon opens when the last is charted.</p>
+            <div id="level-grid" class="level-grid" aria-label="Available levels"></div>
+          </section>
+
+          <section id="instructions-page" class="menu-page secondary-page instructions-page" aria-labelledby="instructions-title" hidden>
+            <button class="back-button" type="button" data-menu-back><span aria-hidden="true">←</span> Main menu</button>
+            <p class="eyebrow"><span class="eyebrow-line"></span> THE SAILOR'S FIELD GUIDE</p>
+            <h2 id="instructions-title">Read the <em>stars</em></h2>
+            <p class="secondary-copy">A steady hand and a watchful eye will carry you far.</p>
+            <div class="guide-list">
+              <article class="guide-item">
+                <span class="guide-symbol" aria-hidden="true">⌁</span>
+                <div><h3>Steer your galleon</h3><p>Use the arrow keys or W, A, S, D to sail in any direction.</p></div>
+              </article>
+              <article class="guide-item">
+                <span class="guide-symbol" aria-hidden="true">✦</span>
+                <div><h3>Gather wayfinder stars</h3><p>Sail close to every glowing star to chart the current sea.</p></div>
+              </article>
+              <article class="guide-item">
+                <span class="guide-symbol" aria-hidden="true">Ⅱ</span>
+                <div><h3>Take a pause</h3><p>Use the pause button or press P or Escape whenever you need a moment.</p></div>
+              </article>
+              <article class="guide-item">
+                <span class="guide-symbol" aria-hidden="true">↗</span>
+                <div><h3>Unlock the horizon</h3><p>Complete a sea to unlock the next. Your progress is saved on this device.</p></div>
+              </article>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="game-screen" class="game-panel" aria-label="Game" hidden>
         <div class="game-toolbar">
           <div class="voyage-info">
             <span class="eyebrow">CHART YOUR COURSE</span>
@@ -29,6 +123,7 @@
               <span class="counter-star" aria-hidden="true">✦</span>
               <span id="star-count">0 / 5</span>
             </div>
+            <button id="menu-button" class="icon-button" type="button" aria-label="Return to main menu" title="Main menu">⌂</button>
             <button id="pause-button" class="icon-button" type="button" aria-label="Pause game" title="Pause (P)">Ⅱ</button>
           </div>
         </div>
@@ -50,7 +145,7 @@
 
         <footer class="game-footer">
           <p><span class="key-hint">↑</span><span class="key-hint">←</span><span class="key-hint">↓</span><span class="key-hint">→</span> <span class="key-hint-label">or WASD to sail</span></p>
-          <p class="footer-note">Collect the stars · Find your way</p>
+          <p class="footer-note"><span class="key-hint">P</span> Pause <span class="footer-divider">·</span> Collect the stars</p>
         </footer>
       </section>
 
