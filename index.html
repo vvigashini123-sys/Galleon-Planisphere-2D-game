@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#071827">
+    <title>Galleon Planisphere</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="masthead">
+        <a class="wordmark" href="#" aria-label="Galleon Planisphere home">
+          <span class="wordmark-mark" aria-hidden="true">✦</span>
+          <span>Galleon <em>Planisphere</em></span>
+        </a>
+        <p class="masthead-note">A voyage by starlight</p>
+      </header>
+
+      <section class="game-panel" aria-label="Game">
+        <div class="game-toolbar">
+          <div class="voyage-info">
+            <span class="eyebrow">CHART YOUR COURSE</span>
+            <h1 id="level-name">The First Meridian</h1>
+          </div>
+          <div class="toolbar-right">
+            <div class="star-counter" aria-live="polite">
+              <span class="counter-star" aria-hidden="true">✦</span>
+              <span id="star-count">0 / 5</span>
+            </div>
+            <button id="pause-button" class="icon-button" type="button" aria-label="Pause game" title="Pause (P)">Ⅱ</button>
+          </div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="game-canvas" aria-label="Navigate your galleon through the stars using the arrow keys or WASD." role="img">
+            Your browser does not support HTML Canvas.
+          </canvas>
+          <div id="game-overlay" class="game-overlay">
+            <div class="overlay-card">
+              <span class="overlay-emblem" aria-hidden="true">✧</span>
+              <p class="eyebrow">TEN WORLDS AWAIT</p>
+              <h2 id="overlay-title">Find your north.</h2>
+              <p id="overlay-copy">Gather the five wayfinder stars to chart a path through each of ten celestial seas.</p>
+              <button id="start-button" class="primary-button" type="button"><span class="button-label">Begin the voyage</span><span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+        </div>
+
+        <footer class="game-footer">
+          <p><span class="key-hint">↑</span><span class="key-hint">←</span><span class="key-hint">↓</span><span class="key-hint">→</span> <span class="key-hint-label">or WASD to sail</span></p>
+          <p class="footer-note">Collect the stars · Find your way</p>
+        </footer>
+      </section>
+
+      <p class="page-caption">An ocean without shores, a sky without end.</p>
+    </main>
+  </body>
+</html>

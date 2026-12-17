@@ -1,0 +1,153 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap");
+
+:root {
+  color-scheme: dark;
+  font-family: "DM Sans", sans-serif;
+  color: #e9e7dc;
+  background: #07131d;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --muted: #91a0a5;
+  --gold: #e7bd72;
+  --panel: #0c202a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% 37%, rgba(32, 75, 79, .24), transparent 55%),
+    #07131d;
+}
+
+button { font: inherit; }
+
+.game-shell {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 28px 0 24px;
+}
+
+.masthead, .game-toolbar, .game-footer, .toolbar-right, .wordmark {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.masthead { margin-bottom: 22px; }
+
+.wordmark {
+  justify-content: flex-start;
+  gap: 10px;
+  color: #f0eadc;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  text-decoration: none;
+}
+
+.wordmark em {
+  color: var(--gold);
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 500;
+}
+
+.wordmark-mark { color: var(--gold); font-size: 21px; }
+.masthead-note, .page-caption { color: var(--muted); font-size: 12px; letter-spacing: .08em; }
+
+.game-panel {
+  overflow: hidden;
+  border: 1px solid rgba(219, 194, 146, .2);
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: 0 28px 90px rgba(0, 0, 0, .35);
+}
+
+.game-toolbar { min-height: 82px; padding: 15px 24px; }
+.eyebrow { margin: 0 0 5px; color: var(--gold); font-size: 9px; font-weight: 700; letter-spacing: .2em; }
+.voyage-info h1 { margin: 0; font: 600 21px/1.2 "Playfair Display", Georgia, serif; }
+.toolbar-right { gap: 20px; }
+.star-counter { color: #eee2c9; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.counter-star { margin-right: 7px; color: var(--gold); }
+
+.icon-button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(226, 218, 198, .18);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .04);
+  color: #e9e7dc;
+  cursor: pointer;
+  font-size: 15px;
+}
+.icon-button:hover { border-color: var(--gold); color: var(--gold); }
+
+.canvas-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #091c2a;
+}
+
+canvas { display: block; width: 100%; height: 100%; }
+
+.game-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: linear-gradient(90deg, rgba(4, 17, 26, .8), rgba(4, 17, 26, .4) 60%, rgba(4, 17, 26, .2));
+  transition: opacity .25s ease, visibility .25s ease;
+}
+
+.game-overlay.is-hidden { visibility: hidden; opacity: 0; pointer-events: none; }
+.overlay-card { width: min(370px, 100%); margin-right: auto; padding: 10px 0 10px 7%; }
+.overlay-emblem { display: block; margin-bottom: 17px; color: var(--gold); font-size: 33px; }
+.overlay-card h2 { margin: 4px 0 10px; font: 600 clamp(28px, 4vw, 42px)/1.08 "Playfair Display", Georgia, serif; }
+.overlay-card > p:not(.eyebrow) { max-width: 330px; margin: 0 0 24px; color: #bec8c6; font-size: 13px; line-height: 1.7; }
+
+.primary-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 18px;
+  padding: 0 18px;
+  border: 1px solid #e7bd72;
+  border-radius: 5px;
+  background: #e7bd72;
+  color: #12222a;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  transition: background .2s ease, transform .2s ease;
+}
+.primary-button:hover { transform: translateY(-1px); background: #f1ce8e; }
+
+.game-footer { min-height: 52px; padding: 0 24px; }
+.game-footer p { margin: 0; }
+.key-hint { display: inline-grid; width: 20px; height: 20px; margin-right: 3px; place-items: center; border: 1px solid rgba(224, 222, 203, .2); border-radius: 4px; color: #d3d4c9; font-size: 11px; }
+.key-hint-label, .footer-note { color: var(--muted); font-size: 11px; }
+.page-caption { margin: 18px 0 0; text-align: center; }
+
+@media (max-width: 600px) {
+  .game-shell { width: min(520px, calc(100% - 24px)); padding-top: 16px; }
+  .masthead { margin-bottom: 15px; }
+  .masthead-note { font-size: 10px; }
+  .game-toolbar { min-height: 70px; padding: 12px 14px; }
+  .voyage-info h1 { font-size: 18px; }
+  .toolbar-right { gap: 11px; }
+  .canvas-wrap { aspect-ratio: 4 / 3; }
+  .overlay-card { padding-left: 2%; }
+  .overlay-card > p:not(.eyebrow) { max-width: 270px; font-size: 12px; }
+  .game-footer { min-height: 48px; padding: 0 12px; }
+  .footer-note { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
